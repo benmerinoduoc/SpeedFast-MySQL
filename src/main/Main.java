@@ -6,6 +6,9 @@ import javax.swing.*;
 
 public class Main {
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new VentanaPrincipal().setVisible(true));
+        SwingUtilities.invokeLater(() -> {
+            VentanaPrincipal vp = new VentanaPrincipal();
+            vp.setVisible(true);
+        });
     }
 }

@@ -1,23 +1,36 @@
 package model;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
+import java.sql.Date;
+import java.sql.Time;
 
 public class Entrega {
-    private final int idPedido;
-    private final int idRepartidor;
-    private final LocalDate fecha;
-    private final LocalTime hora;
+    private int id;
+    private int idPedido;
+    private int idRepartidor;
+    private Date fecha;
+    private Time hora;
 
-    public Entrega(int idPedido, int idRepartidor, LocalDate fecha, LocalTime hora) {
-        this.idPedido = idPedido;
-        this.idRepartidor = idRepartidor;
-        this.fecha = fecha;
-        this.hora = hora;
+    //Constructor con ID
+    public Entrega(int id, int idPedido, int idRepartidor, Date fecha, Time hora){
+        this.id=id; this.idPedido=idPedido; this.idRepartidor=idRepartidor;
+        this.fecha=fecha; this.hora=hora;
     }
 
-    public int getIdPedido() { return idPedido; }
-    public int getIdRepartidor() { return idRepartidor; }
-    public LocalDate getFecha() { return fecha; }
-    public LocalTime getHora() { return hora; }
+    //Constructor sin ID
+    public Entrega(int idPedido, int idRepartidor, Date fecha, Time hora){
+        this.idPedido=idPedido; this.idRepartidor=idRepartidor;
+        this.fecha=fecha; this.hora=hora;
+    }
+
+    //Getters y Setters
+    public int getId(){ return id; }
+    public void setId(int id){ this.id=id; }
+    public int getIdPedido(){ return idPedido; }
+    public void setIdPedido(int idPedido){ this.idPedido=idPedido; }
+    public int getIdRepartidor(){ return idRepartidor; }
+    public void setIdRepartidor(int idRepartidor){ this.idRepartidor=idRepartidor; }
+    public Date getFecha(){ return fecha; }
+    public void setFecha(Date fecha){ this.fecha=fecha; }
+    public Time getHora(){ return hora; }
+    public void setHora(Time hora){ this.hora=hora; }
 }

@@ -1,68 +1,50 @@
 package ui;
 
-import service.GestorPedidos;
-
 import javax.swing.*;
 import java.awt.*;
 
 public class VentanaPrincipal extends JFrame {
 
-    private final GestorPedidos gestor;
-    private VentanaListaPedidos ventanaLista;
-
-    public VentanaPrincipal() {
-        this.gestor = new GestorPedidos();
-
-        setTitle("SpeedFast - Gestion de Entregas");
-        setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-        setSize(520, 240);
+    public VentanaPrincipal(){
+        setTitle("SpeedFast - Sistema de Gestion");
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setSize(400, 300);
         setLocationRelativeTo(null);
 
-        JPanel centro = new JPanel(new GridLayout(4, 1, 10, 10));
+        JPanel panel = new JPanel(new GridLayout(4,1,10,10));
+        panel.setBorder(BorderFactory.createEmptyBorder(20,20,20,20));
 
-        JButton btnRegistrar = new JButton("Registrar pedido");
-        JButton btnRegistrarRepartidor = new JButton("Registrar repartidor");
-        JButton btnListar = new JButton("Listar pedidos");
-        JButton btnIniciar = new JButton("Asignar repartidor / Iniciar entrega");
+        JButton btnRepartidores = new JButton("Gestion De Repartidores");
+        JButton btnPedidos = new JButton("Gestion De Pedidos");
+        JButton btnEntregas = new JButton("Gestion De Entregas");
+        JButton btnSalir = new JButton("Salir");
 
-        centro.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
-        centro.add(btnRegistrar);
-        centro.add(btnRegistrarRepartidor);
-        centro.add(btnListar);
-        centro.add(btnIniciar);
+        panel.add(btnRepartidores);
+        panel.add(btnPedidos);
+        panel.add(btnEntregas);
+        panel.add(btnSalir);
 
-        add(centro, BorderLayout.CENTER);
+        add(panel);
 
-        btnRegistrar.addActionListener(e -> {
-            VentanaRegistroPedido v = new VentanaRegistroPedido(this, gestor);
+        //Abre ventana de repartidores
+        btnRepartidores.addActionListener(e -> {
+            VentanaGestionRepartidores v = new VentanaGestionRepartidores();
             v.setVisible(true);
         });
 
-        btnRegistrarRepartidor.addActionListener(e -> {
-            VentanaRegistroRepartidor v = new VentanaRegistroRepartidor();
+        //Abre ventana de pedidos
+        btnPedidos.addActionListener(e -> {
+            VentanaGestionPedidos v = new VentanaGestionPedidos();
             v.setVisible(true);
         });
 
-        btnListar.addActionListener(e -> {
-            if (ventanaLista == null || !ventanaLista.isDisplayable()) {
-                ventanaLista = new VentanaListaPedidos(gestor);
-            }
-            ventanaLista.setVisible(true);
-            ventanaLista.refrescar();
+        //Abre ventana de entregas
+        btnEntregas.addActionListener(e -> {
+            VentanaGestionEntregas v = new VentanaGestionEntregas();
+            v.setVisible(true);
         });
 
-        btnIniciar.addActionListener(e -> {
-            gestor.iniciarEntregas();
-            if (ventanaLista != null && ventanaLista.isDisplayable()) {
-                ventanaLista.refrescar();
-            }
-            JOptionPane.showMessageDialog(this, "Entregas iniciadas.");
-        });
-    }
-
-    public void notificarCambioDatos() {
-        if (ventanaLista != null && ventanaLista.isDisplayable()) {
-            ventanaLista.refrescar();
-        }
+        //Sale de la aplicacion
+        btnSalir.addActionListener(e -> System.exit(0));
     }
 }

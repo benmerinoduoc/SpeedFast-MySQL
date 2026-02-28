@@ -1,57 +1,28 @@
 package model;
 
 public class Pedido {
-
     private int id;
-    private String direccionEntrega;
-    private EstadoPedido estado;
-    private TipoPedido tipo;
+    private String direccion;
+    private String tipo;
+    private String estado;
 
-    public Pedido(int id, String direccionEntrega) {
-        this(id, direccionEntrega, TipoPedido.COMIDA);
+    //Constructor con ID
+    public Pedido(int id, String direccion, String tipo, String estado){
+        this.id=id; this.direccion=direccion; this.tipo=tipo; this.estado=estado;
     }
 
-    public Pedido(int id, String direccionEntrega, TipoPedido tipo) {
-        this.id = id;
-        this.direccionEntrega = direccionEntrega;
-        this.tipo = tipo == null ? TipoPedido.COMIDA : tipo;
-        this.estado = EstadoPedido.PENDIENTE;
+    //Constructor sin ID
+    public Pedido(String direccion, String tipo, String estado){
+        this.direccion=direccion; this.tipo=tipo; this.estado=estado;
     }
 
-    public int getId() {
-        return id;
-    }
-
-    public String getDireccionEntrega() {
-        return direccionEntrega;
-    }
-
-    public EstadoPedido getEstado() {
-        return estado;
-    }
-
-    public TipoPedido getTipo() {
-        return tipo;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public void setDireccionEntrega(String direccionEntrega) {
-        this.direccionEntrega = direccionEntrega;
-    }
-
-    public void setEstado(EstadoPedido nuevoEstado) {
-        this.estado = nuevoEstado;
-    }
-
-    public void setTipo(TipoPedido tipo) {
-        this.tipo = tipo == null ? TipoPedido.COMIDA : tipo;
-    }
-
-    @Override
-    public String toString() {
-        return "Pedido #" + id + " - Destino: " + direccionEntrega + " - Tipo: " + tipo + " - Estado: " + estado;
-    }
+    //Getters y Setters
+    public int getId(){ return id; }
+    public void setId(int id){ this.id=id; }
+    public String getDireccion(){ return direccion; }
+    public void setDireccion(String direccion){ this.direccion=direccion; }
+    public String getTipo(){ return tipo; }
+    public void setTipo(String tipo){ this.tipo=tipo; }
+    public String getEstado(){ return estado; }
+    public void setEstado(String estado){ this.estado=estado; }
 }
